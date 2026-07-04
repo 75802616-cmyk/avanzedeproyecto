@@ -63,6 +63,25 @@ body.light-mode .badge {
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 15px;
+    background: linear-gradient(90deg, #1f6fff, #6ea8ff, #f5d58d, #1f6fff);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerTitle 6s linear infinite;
+}
+
+body.light-mode .title {
+    background: linear-gradient(90deg, #0b3fb8, #1f6fff, #c98a12, #0b3fb8);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@keyframes shimmerTitle {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
 }
 
 .subtitle {
@@ -82,14 +101,48 @@ body.light-mode .subtitle {
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 350px;
 }
 
 .hero-image img {
     border-radius: 20px;
     max-width: 100%;
+    width: 100%;
     height: 350px;
     object-fit: cover;
     background: #111827; /* Evita fondo roto */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.hero-image img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 35px rgba(31, 111, 255, 0.35);
+}
+
+.hero-image img:active {
+    transform: scale(0.98);
+}
+
+/* Respaldo visual si la imagen principal no carga */
+.hero-image.no-image {
+    background: #111827;
+    border-radius: 20px;
+    height: 350px;
+}
+
+body.light-mode .hero-image.no-image {
+    background: #e5e7eb;
+}
+
+.hero-image.no-image img {
+    display: none;
+}
+
+.hero-image.no-image::after {
+    content: "🖼️ Imagen no disponible";
+    color: #6b7280;
+    font-size: 15px;
 }
 
 /*================ BOTÓN PRINCIPAL REUBICADO =================*/
@@ -144,7 +197,8 @@ body.light-mode .moon-btn {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: 0.3s;
+    transition: 0.3s ease, background 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
 }
 
 .card:hover {
@@ -161,6 +215,34 @@ body.light-mode .card:hover {
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
 }
 
+/* Modo claro/oscuro INDIVIDUAL de cada tarjeta (independiente del foco general) */
+.card.light-mode {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+}
+
+.card.light-mode .week-badge {
+    background: #1f6fff;
+}
+
+.card.light-mode .image-wrapper {
+    background: #e5e7eb;
+}
+
+.card.light-mode .card-body h3 {
+    color: #111827;
+}
+
+.card.light-mode .card-body p {
+    color: #4b5563;
+}
+
+.card.light-mode .card-moon-btn {
+    background: #f3f4f6;
+    color: #111827;
+    border-color: #111827;
+}
+
 /*================ SEMANA BADGE =================*/
 
 .week-badge {
@@ -170,6 +252,7 @@ body.light-mode .card:hover {
     font-weight: 700;
     padding: 15px;
     text-align: center;
+    transition: 0.4s ease;
 }
 
 body.light-mode .week-badge {
@@ -182,6 +265,7 @@ body.light-mode .week-badge {
     height: 220px;
     background: #111827; /* Fondo oscuro por si no carga la foto */
     overflow: hidden;
+    transition: 0.4s ease;
 }
 
 body.light-mode .image-wrapper {
@@ -192,11 +276,35 @@ body.light-mode .image-wrapper {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: 0.3s;
+    transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .card:hover .image-wrapper img {
     transform: scale(1.05);
+    filter: brightness(1.05);
+}
+
+.card:active .image-wrapper img {
+    transform: scale(0.98);
+}
+
+/* Respaldo visual cuando la foto de la semana no se encuentra */
+.image-wrapper.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-wrapper.no-image img {
+    display: none;
+}
+
+.image-wrapper.no-image::after {
+    content: "🖼️ Imagen no disponible";
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+    padding: 0 20px;
 }
 
 /*================ CONTENIDO TARJETA =================*/
@@ -206,10 +314,18 @@ body.light-mode .image-wrapper {
     flex-grow: 1;
 }
 
+.card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
 .card-body h3 {
     font-size: 22px;
     color: #ffffff;
-    margin-bottom: 10px;
+    margin-bottom: 0;
+    transition: 0.4s ease;
 }
 
 body.light-mode .card-body h3 {
@@ -220,10 +336,129 @@ body.light-mode .card-body h3 {
     color: #9ca3af;
     font-size: 14px;
     line-height: 1.6;
+    transition: 0.4s ease;
 }
 
 body.light-mode .card-body p {
     color: #4b5563;
+}
+
+/*================ BOTÓN LUNA POR TARJETA =================*/
+
+.card-moon-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+/*================ MODAL DE VISTA AMPLIADA =================*/
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: #0b1329;
+    border: 2px solid #1f6fff;
+    border-radius: 20px;
+    max-width: 700px;
+    width: 100%;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease, background 0.4s ease;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+body.light-mode .modal-content {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+}
+
+.modal-content h1 {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #ffffff;
+    transition: 0.4s ease;
+}
+
+body.light-mode .modal-content h1 {
+    color: #111827;
+}
+
+.modal-content #modalDescription {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #aeb7ca;
+    max-width: 560px;
+    margin: 0 auto 25px;
+    transition: 0.4s ease;
+}
+
+body.light-mode .modal-content #modalDescription {
+    color: #4b5563;
+}
+
+.modal-content img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+    background: #111827;
+}
+
+.modal-content.no-image img {
+    display: none;
+}
+
+.modal-content.no-image::after {
+    content: "🖼️ Imagen no disponible";
+    display: block;
+    color: #6b7280;
+    font-size: 15px;
+    padding: 40px 0;
+    background: #111827;
+    border-radius: 15px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    color: #ffffff;
+    transition: 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #1f6fff;
+}
+
+body.light-mode .modal-close {
+    color: #111827;
 }
 
 /*================ FOOTER =================*/
@@ -262,5 +497,8 @@ body.light-mode footer p {
     }
     .hero-image img {
         height: 250px;
+    }
+    .modal-content h1 {
+        font-size: 32px;
     }
 }
