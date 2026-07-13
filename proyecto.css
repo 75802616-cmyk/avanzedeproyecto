@@ -384,6 +384,9 @@ body.light-mode .card-body p {
     position: relative;
     transform: scale(0.9);
     transition: transform 0.3s ease, background 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .modal-overlay.active .modal-content {
@@ -420,26 +423,47 @@ body.light-mode .modal-content #modalDescription {
     color: #4b5563;
 }
 
-.modal-content img {
+/* Contenedor de la imagen: la empuja al final del modal y la centra */
+.modal-image-wrapper {
     width: 100%;
-    max-height: 380px;
-    object-fit: cover;
-    border-radius: 15px;
-    background: #111827;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    order: 999;
 }
 
-.modal-content.no-image img {
+.modal-content img {
+    width: 100%;
+    max-width: 420px;
+    max-height: 270px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #111827;
+    margin: 0 auto;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.modal-content img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(31, 111, 255, 0.4);
+}
+
+.modal-content.no-image .modal-image-wrapper img {
     display: none;
 }
 
-.modal-content.no-image::after {
+.modal-content.no-image .modal-image-wrapper::after {
     content: "🖼️ Imagen no disponible";
     display: block;
     color: #6b7280;
-    font-size: 15px;
-    padding: 40px 0;
+    font-size: 14px;
+    padding: 20px 0;
     background: #111827;
-    border-radius: 15px;
+    border-radius: 12px;
+    width: 100%;
 }
 
 .modal-close {
@@ -500,5 +524,9 @@ body.light-mode footer p {
     }
     .modal-content h1 {
         font-size: 32px;
+    }
+    .modal-content img {
+        max-width: 300px;
+        max-height: 220px;
     }
 }
